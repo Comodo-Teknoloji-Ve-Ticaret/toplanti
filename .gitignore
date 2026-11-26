@@ -1,0 +1,18 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+*.db
+*.db-shm
+*.db-wal
+publish/
+# Node
+node_modules/
+dist/
+*.local
+# Sırlar
+deploy/yayin.ayarlar.json
+**/appsettings.Production.json
+.env
+.DS_Store

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sunucudaki /api klasörüne konur. GERÇEK DEĞERLER YALNIZ SUNUCUDA durur, repoya girmez. -->
+<configuration>
+  <location path="." inheritInChildApplications="false">
+    <system.webServer>
+      <handlers><add name="aspNetCore" path="*" verb="*" modules="AspNetCoreModuleV2" resourceType="Unspecified" /></handlers>
+      <aspNetCore processPath=".\Toplanti.Api.exe" stdoutLogEnabled="false" stdoutLogFile=".\logs\stdout" hostingModel="inprocess">
+        <environmentVariables>
+          <environmentVariable name="ASPNETCORE_ENVIRONMENT" value="Production" />
+          <environmentVariable name="ConnectionStrings__Db" value="Server=...;Database=...;User Id=...;Password=...;TrustServerCertificate=True" />
+          <environmentVariable name="Jwt__Key" value="EN-AZ-48-KARAKTER-RASTGELE-DEGER" />
+          <environmentVariable name="Seed__AdminUser" value="admin" />
+          <environmentVariable name="Seed__AdminPassword" value="ILK-GIRISTE-DEGISTIRILECEK-GUCLU-SIFRE" />
+        </environmentVariables>
+      </aspNetCore>
+    </system.webServer>
+  </location>
+</configuration>

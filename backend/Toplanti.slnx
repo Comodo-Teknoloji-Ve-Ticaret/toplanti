@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Toplanti.Api/Toplanti.Api.csproj" />
+    <Project Path="src/Toplanti.Application/Toplanti.Application.csproj" />
+    <Project Path="src/Toplanti.Domain/Toplanti.Domain.csproj" />
+    <Project Path="src/Toplanti.Infrastructure/Toplanti.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Toplanti.Tests/Toplanti.Tests.csproj" />
+  </Folder>
+</Solution>
