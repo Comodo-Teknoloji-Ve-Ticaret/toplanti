@@ -3,6 +3,9 @@
 Toplantı / etkinlik katılımcı yönetimi: Excel'den davetli listesi, QR kodlu yaka kartı baskısı, salon girişinde telefonla
 konumlu okutma, canlı katılım raporu ve e-posta / WhatsApp (Gupshup) / SMS ile toplu bilgilendirme.
 
+**Canlı demo:** https://comodo-teknoloji-ve-ticaret.github.io/toplanti/ — tarayıcıda çalışan sürüm (veriler o cihazda saklanır, mesajlar gönderilmez;
+kamera ile QR okutma ve konum gerçekten çalışır). Gerçek kullanım için API'li sunucu kurulumu gerekir (aşağıda).
+
 ## Neler yapar
 
 | Alan | Özellik |
@@ -64,6 +67,8 @@ Demo hesapları **yalnız geliştirme ortamında** oluşur (`appsettings.Develop
 `admin` / `Admin2026!guvenli` · `gorevli1`, `gorevli2`, `izleyici` / `Gorevli2026!`
 
 Testler: `cd backend && dotnet test`
+
+Demo derlemesi (GitHub Pages, API'siz): `cd frontend && npm run build:demo` — `main`'e her gönderimde `.github/workflows/pages.yml` otomatik yayınlar.
 
 ## Yayına alma (Plesk / IIS + SQL Server)
 

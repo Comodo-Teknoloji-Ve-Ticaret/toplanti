@@ -3,6 +3,7 @@ import { Box, Button, Card, CardContent, FormControlLabel, Grid, MenuItem, Radio
 import { useState } from 'react'
 import { api } from '../../api/client'
 import type { Category, Meeting } from '../../api/types'
+import { appPath } from '../../lib/paths'
 import { useLoad } from '../../lib/useLoad'
 
 export const badgeSizes = {
@@ -16,7 +17,7 @@ export default function BadgesTab({ meeting }: { meeting: Meeting }) {
   const [filter, setFilter] = useState('all')
   const { data: cats } = useLoad(() => api.get<Category[]>('/categories'), [])
 
-  const open = () => window.open(`/yaka-karti/${meeting.id}?boyut=${size}&filtre=${encodeURIComponent(filter)}`, '_blank')
+  const open = () => window.open(appPath(`/yaka-karti/${meeting.id}?boyut=${size}&filtre=${encodeURIComponent(filter)}`), '_blank')
 
   return (
     <Grid container spacing={2}>

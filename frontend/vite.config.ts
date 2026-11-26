@@ -4,6 +4,8 @@ import { defineConfig } from 'vite'
 
 // "npm run dev:telefon": aynı Wi-Fi'deki telefondan kamera ve konumla okutma denemesi için HTTPS (kendinden imzalı sertifika).
 export default defineConfig(({ mode }) => ({
+  // GitHub Pages demo: https://<org>.github.io/toplanti/
+  base: mode === 'demo' ? '/toplanti/' : '/',
   plugins: [react(), ...(mode === 'telefon' ? [basicSsl()] : [])],
   server: {
     port: 5180,

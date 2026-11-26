@@ -18,7 +18,10 @@ import {
 import { useState, type ReactNode } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import type { Role } from '../api/types'
+import { DEMO } from '../api/client'
 import { roleLabel, useAuth } from '../auth/AuthContext'
+import DemoBanner from '../demo/DemoBanner'
+import { appPath } from '../lib/paths'
 
 const W = 248
 
@@ -50,7 +53,7 @@ export default function AppLayout() {
   const drawer = (
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
       <Toolbar sx={{ gap: 1.5 }}>
-        <Box component="img" src="/favicon.svg" alt="" sx={{ width: 34, height: 34 }} />
+        <Box component="img" src={appPath('/favicon.svg')} alt="" sx={{ width: 34, height: 34 }} />
         <Box>
           <Typography fontWeight={800} lineHeight={1.1}>Toplantı Takip</Typography>
           <Typography variant="caption" color="text.secondary">Katılımcı & giriş yönetimi</Typography>
@@ -119,6 +122,7 @@ export default function AppLayout() {
         {drawer}
       </Drawer>
       <Box component="main" sx={{ flex: 1, minWidth: 0, px: fullBleed ? { xs: 0, md: 3 } : { xs: 2, md: 3 }, pb: 3, pt: { xs: fullBleed ? 7 : 9, sm: 11 } }}>
+        {DEMO && !fullBleed && <DemoBanner />}
         <Outlet />
       </Box>
     </Box>

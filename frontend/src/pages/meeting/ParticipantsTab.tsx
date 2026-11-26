@@ -18,6 +18,7 @@ import { errorMessage, useNotify } from '../../components/Notifier'
 import ParticipantDialog from '../../components/ParticipantDialog'
 import QrDialog from '../../components/QrDialog'
 import { fmtDateTime, fmtPhone } from '../../lib/format'
+import { appPath } from '../../lib/paths'
 import { useLoad } from '../../lib/useLoad'
 
 const emptySel: GridRowSelectionModel = { type: 'include', ids: new Set() }
@@ -114,7 +115,7 @@ export default function ParticipantsTab({ meeting, onChanged }: { meeting: Meeti
           <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
             <Typography fontWeight={600} sx={{ mr: 1 }}>{selected.length} kişi seçili</Typography>
             <Button size="small" startIcon={<SendIcon />} onClick={() => setCampaignIds(selected)}>Mesaj gönder</Button>
-            <Button size="small" startIcon={<BadgeIcon />} onClick={() => window.open(`/yaka-karti/${meeting.id}?ids=${selected.join(',')}`, '_blank')}>Yaka kartı bas</Button>
+            <Button size="small" startIcon={<BadgeIcon />} onClick={() => window.open(appPath(`/yaka-karti/${meeting.id}?ids=${selected.join(',')}`), '_blank')}>Yaka kartı bas</Button>
             <Button size="small" color="error" startIcon={<DeleteIcon />} onClick={remove}>Sil</Button>
           </Stack>
         </Card>

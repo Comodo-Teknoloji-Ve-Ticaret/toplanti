@@ -8,7 +8,9 @@ import VisibilityOff from '@mui/icons-material/VisibilityOff'
 import { Alert, Box, Button, IconButton, InputAdornment, Paper, Stack, TextField, Typography } from '@mui/material'
 import { useState, type FormEvent } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { DEMO } from '../api/client'
 import { useAuth } from '../auth/AuthContext'
+import { appPath } from '../lib/paths'
 import { errorMessage } from '../components/Notifier'
 
 const features = [
@@ -50,7 +52,7 @@ export default function LoginPage() {
       <Box sx={{ display: { xs: 'none', md: 'flex' }, flexDirection: 'column', justifyContent: 'center', p: 8, color: '#fff',
         background: 'radial-gradient(circle at 20% 20%, #3654C7 0%, #1F3A93 45%, #121F55 100%)' }}>
         <Stack direction="row" spacing={1.5} alignItems="center" mb={5}>
-          <Box component="img" src="/favicon.svg" alt="" sx={{ width: 44, height: 44, borderRadius: 2, boxShadow: 3 }} />
+          <Box component="img" src={appPath('/favicon.svg')} alt="" sx={{ width: 44, height: 44, borderRadius: 2, boxShadow: 3 }} />
           <Typography variant="h5">Toplantı Takip</Typography>
         </Stack>
         <Typography variant="h4" sx={{ maxWidth: 520, mb: 2, lineHeight: 1.25 }}>
@@ -76,6 +78,16 @@ export default function LoginPage() {
               <Typography variant="h5">Giriş yap</Typography>
               <Typography color="text.secondary" variant="body2">Yönetici, görevli veya izleyici hesabınızla.</Typography>
             </Box>
+            {DEMO && (
+              <Alert severity="info">
+                <b>Demo sürümü</b> — bir hesaba tıklayın:
+                <Stack direction="row" spacing={1} mt={1} flexWrap="wrap" useFlexGap>
+                  {[['admin', 'Admin2026!guvenli', 'Yönetici'], ['gorevli1', 'Gorevli2026!', 'Görevli'], ['izleyici', 'Gorevli2026!', 'İzleyici']].map(([u, p, l]) => (
+                    <Button key={u} size="small" variant="outlined" onClick={() => { setUserName(u); setPassword(p) }}>{l}</Button>
+                  ))}
+                </Stack>
+              </Alert>
+            )}
             {error && <Alert severity="error">{error}</Alert>}
             <TextField label="Kullanıcı adı" value={userName} onChange={(e) => setUserName(e.target.value)} autoComplete="username" autoFocus required size="medium" />
             <TextField

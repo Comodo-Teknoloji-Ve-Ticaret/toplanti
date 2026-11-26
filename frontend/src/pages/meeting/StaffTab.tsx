@@ -5,6 +5,7 @@ import { api } from '../../api/client'
 import type { Meeting, Staff, User } from '../../api/types'
 import { roleLabel } from '../../auth/AuthContext'
 import { errorMessage, useNotify } from '../../components/Notifier'
+import { appUrl } from '../../lib/paths'
 import { useLoad } from '../../lib/useLoad'
 
 export default function StaffTab({ meeting }: { meeting: Meeting }) {
@@ -13,7 +14,7 @@ export default function StaffTab({ meeting }: { meeting: Meeting }) {
   const { data: staff } = useLoad(() => api.get<Staff[]>(`/meetings/${meeting.id}/staff`), [meeting.id])
   const [sel, setSel] = useState<Record<string, { on: boolean; gate: string }>>({})
   const [qr, setQr] = useState('')
-  const link = `${window.location.origin}/okut/${meeting.id}`
+  const link = appUrl(`/okut/${meeting.id}`)
 
   useEffect(() => {
     if (!staff) return

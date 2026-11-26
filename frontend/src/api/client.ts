@@ -5,6 +5,9 @@ import type { User } from './types'
  * Yenileme anahtarı httpOnly çerezde; 401 gelirse bir kez sessizce yenilenir.
  */
 const BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') ?? ''
+/** GitHub Pages demo: istekler tarayıcı içi taklit API'ye gider (veriler bu cihazda). */
+export const DEMO = import.meta.env.VITE_DEMO === 'true'
+const mock = () => import('../demo/mockApi')
 
 let accessToken: string | null = null
 let refreshing: Promise<boolean> | null = null
@@ -39,6 +42,11 @@ function accept(r: TokenResponse) {
 export async function refreshSession(): Promise<boolean> {
   if (!refreshing) {
     refreshing = (async () => {
+      if (DEMO) {
+        try { accept((await (await mock()).mockRequest('POST', '/auth/refresh')) as TokenResponse); return true }
+        catch { accessToken = null; onSession?.(null); return false }
+        finally { setTimeout(() => (refreshing = null), 0) }
+      }
       try {
         const res = await fetch(`${BASE}/api/auth/refresh`, {
           method: 'POST',
@@ -72,6 +80,7 @@ async function parseError(res: Response): Promise<ApiError> {
 }
 
 export async function request<T>(method: string, path: string, body?: unknown, retry = true): Promise<T> {
+  if (DEMO) return (await mock()).mockRequest(method, path, body) as Promise<T>
   const headers: Record<string, string> = { 'X-Requested-With': 'toplanti' }
   if (accessToken) headers.Authorization = `Bearer ${accessToken}`
   let payload: BodyInit | undefined

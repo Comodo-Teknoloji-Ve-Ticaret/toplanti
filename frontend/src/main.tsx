@@ -20,7 +20,7 @@ createRoot(document.getElementById('root')!).render(
       <NotifierProvider>
         <ConfirmProvider>
           <AuthProvider>
-            <BrowserRouter>
+            <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
               <App />
             </BrowserRouter>
           </AuthProvider>
