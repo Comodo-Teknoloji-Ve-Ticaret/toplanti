@@ -4,7 +4,7 @@ import HowToRegIcon from '@mui/icons-material/HowToRegOutlined'
 import PersonOffIcon from '@mui/icons-material/PersonOffOutlined'
 import WarningIcon from '@mui/icons-material/ReportProblemOutlined'
 import {
-  Avatar, Box, Button, Card, CardContent, CardHeader, Chip, Grid, List, ListItem, ListItemAvatar, ListItemText, Stack, Table, TableBody,
+  Avatar, Box, Button, CircularProgress, Card, CardContent, CardHeader, Chip, Grid, List, ListItem, ListItemAvatar, ListItemText, Stack, Table, TableBody,
   TableCell, TableHead, TableRow, Typography,
 } from '@mui/material'
 import { BarChart } from '@mui/x-charts/BarChart'
@@ -22,7 +22,7 @@ const ScanMap = lazy(() => import('../../components/ScanMap'))
 export default function ReportTab({ meeting }: { meeting: Meeting }) {
   const notify = useNotify()
   const { data: r } = useLoad(() => api.get<Report>(`/meetings/${meeting.id}/report`), [meeting.id], 5000)
-  if (!r) return null
+  if (!r) return <Box sx={{ display: 'grid', placeItems: 'center', py: 8 }}><CircularProgress /></Box>
 
   const exportXlsx = async () => {
     try { await download(`/meetings/${meeting.id}/report/export`, `Katilim_Raporu.xlsx`) }
